@@ -1,5 +1,6 @@
 import type { AidlcCatalog } from "@/core/catalog";
 import type { Selection } from "@/features/explorer/model";
+import { useI18n } from "@/shared/i18n";
 import type { DetailView } from "../model";
 import styles from "./Detail.module.css";
 import { HomeDetail } from "./HomeDetail";
@@ -21,10 +22,11 @@ interface DetailPanelProps {
 
 /** Side panel (desktop) or bottom sheet (mobile) that renders one DetailView. */
 export function DetailPanel({ view, catalog, open, onClose, onNavigate }: DetailPanelProps) {
+  const { t } = useI18n();
   return (
-    <aside className={styles.panel} aria-label="รายละเอียด" aria-live="polite" data-open={open}>
+    <aside className={styles.panel} aria-label={t.details.label} aria-live="polite" data-open={open}>
       <button type="button" className={styles.close} onClick={onClose}>
-        ปิด
+        {t.details.close}
       </button>
       <DetailBody view={view} catalog={catalog} onNavigate={onNavigate} />
     </aside>

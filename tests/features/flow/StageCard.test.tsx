@@ -4,8 +4,9 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Stage } from "@/core/domain";
 import { StageCard } from "@/features/flow";
+import { l } from "../../support/l";
 
-const stage = new Stage({ id: "2.3", name: "Requirements Analysis", condition: "all", documents: ["requirements.md"], lead: "product", support: "—", humanDuty: "PO", roles: ["PO"] });
+const stage = new Stage({ id: "2.3", name: "Requirements Analysis", condition: l("all"), documents: ["requirements.md"], lead: "product", support: "—", humanDuty: l("PO"), roles: ["PO"] });
 const plain = { dimmed: false, selected: false, roleMatch: false, documentMatch: false, rework: null } as const;
 
 describe("StageCard", () => {
@@ -13,7 +14,7 @@ describe("StageCard", () => {
     const onSelect = vi.fn();
     render(<StageCard stage={stage} highlight={plain} onSelect={onSelect} />);
     const card = screen.getByRole("button", { name: /2\.3.*Requirements Analysis/ });
-    expect(card).toHaveTextContent("1 เอกสาร");
+    expect(card).toHaveTextContent("1 document");
     await userEvent.click(card);
     expect(onSelect).toHaveBeenCalledWith("2.3");
   });

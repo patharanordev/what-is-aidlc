@@ -1,17 +1,18 @@
+import { LocalizedText, type LocalizedTextProps } from "@/core/i18n";
 import { isPhaseId, type PhaseId, type Role, type StageId } from "./types";
 
 export interface StageProps {
   id: StageId;
   name: string;
   /** When the stage runs (profiles, brownfield, per unit …). */
-  condition: string;
+  condition: LocalizedTextProps;
   documents: readonly string[];
   lead: string;
   support: string;
   /** What the human side does at this stage. */
-  humanDuty: string;
+  humanDuty: LocalizedTextProps;
   roles: readonly Role[];
-  note?: string;
+  note?: LocalizedTextProps;
 }
 
 const ID_PATTERN = /^(\d+)\.(\d+)$/;
@@ -21,13 +22,13 @@ export class Stage {
   readonly id: StageId;
   readonly phaseId: PhaseId;
   readonly name: string;
-  readonly condition: string;
+  readonly condition: LocalizedText;
   readonly documents: readonly string[];
   readonly lead: string;
   readonly support: string;
-  readonly humanDuty: string;
+  readonly humanDuty: LocalizedText;
   readonly roles: ReadonlySet<Role>;
-  readonly note: string | undefined;
+  readonly note: LocalizedText | undefined;
   private readonly lowerDocuments: readonly string[];
 
   constructor(props: StageProps) {
@@ -36,13 +37,13 @@ export class Stage {
     this.id = props.id;
     this.phaseId = phase;
     this.name = props.name;
-    this.condition = props.condition;
+    this.condition = new LocalizedText(props.condition);
     this.documents = [...props.documents];
     this.lead = props.lead;
     this.support = props.support;
-    this.humanDuty = props.humanDuty;
+    this.humanDuty = new LocalizedText(props.humanDuty);
     this.roles = new Set(props.roles);
-    this.note = props.note;
+    this.note = props.note ? new LocalizedText(props.note) : undefined;
     this.lowerDocuments = this.documents.map((d) => d.toLowerCase());
   }
 

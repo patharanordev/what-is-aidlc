@@ -1,3 +1,4 @@
+import { useI18n } from "@/shared/i18n";
 import styles from "./FilterBar.module.css";
 
 interface DocumentSearchBoxProps {
@@ -7,17 +8,18 @@ interface DocumentSearchBoxProps {
 
 /** Free-text search over document file names. */
 export function DocumentSearchBox({ value, onChange }: DocumentSearchBoxProps) {
+  const { t } = useI18n();
   return (
     <div className={styles.row}>
       <label className={styles.label} htmlFor="document-search">
-        ค้นเอกสาร
+        {t.filters.search}
       </label>
       <input
         id="document-search"
         type="search"
         className={styles.search}
         value={value}
-        placeholder="เช่น requirements.md, runbook, traceability"
+        placeholder={t.filters.searchPlaceholder}
         onChange={(event) => onChange(event.target.value)}
       />
     </div>

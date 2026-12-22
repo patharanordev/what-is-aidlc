@@ -1,32 +1,34 @@
 # Contributing
 
+Start here, then read the guides in [contributing/](contributing/README.md).
+
 ## Workflow
 
-1. สร้าง branch จาก `main`
-2. **เขียน test ก่อน** (red) → เขียนโค้ดให้ผ่าน (green) → refactor (ดู [docs/testing.md](docs/testing.md))
-3. รัน `npm run check` ให้ผ่าน
-4. ถ้าเพิ่มหรือย้ายไฟล์ ให้รัน `npm run index` เพื่ออัปเดต `docs/source-index.md`
-5. เปิด PR พร้อมอธิบายว่าเปลี่ยนอะไรและทำไม
+1. Create a branch from `main`.
+2. **Write the test first** (red) → make it pass (green) → refactor. See [contributing/testing.md](contributing/testing.md).
+3. Run `npm run check` until it passes.
+4. If you add or move files, run `npm run index` to refresh `contributing/source-index.md`.
+5. Open a PR that says what changed and why.
 
 ## Code conventions
 
-| เรื่อง | กติกา |
+| Topic | Rule |
 | --- | --- |
-| โครงสร้าง | feature-first: `src/features/<feature>/{model,components,hooks}` + `index.ts` · logic กลางอยู่ใน `src/core` ดู [docs/architecture.md](docs/architecture.md) |
-| OOP | logic เป็น class, domain object immutable, รับ `XxxProps` ใน constructor |
-| หนึ่งไฟล์ | หนึ่ง class หรือหนึ่ง component · ชื่อไฟล์ตรงกับชื่อที่ export |
-| ความยาว | ไม่เกิน 500 บรรทัดต่อไฟล์ (`npm run loc`) · แยกไฟล์เมื่อหน้าที่เริ่มปนกัน |
-| Naming | class / component `PascalCase` · ฟังก์ชันและตัวแปร `camelCase` · ไฟล์ข้อมูล `name.data.ts` · ชื่อบอกหน้าที่ เช่น `StageHighlighter`, `DetailResolver` |
-| Comment | บรรทัดเดียวอธิบาย *ทำไม* หรือ *หน้าที่* ไม่ทวนสิ่งที่โค้ดบอกอยู่แล้ว |
-| Import | import จาก `index.ts` ของ feature หรือ layer · `import type` สำหรับ type · ไม่เพิ่ม dependency ถ้าเขียนเองได้ในไม่กี่บรรทัด |
-| ข้อผิดพลาด | ตรวจตั้งแต่ตอนสร้าง object (constructor / `CatalogFactory`) โยน error ที่บอกสาเหตุชัด |
-| Styling | CSS Module ต่อ feature · ใช้ token จาก `src/app/globals.css` |
-| ภาษา | ข้อความบนหน้าจอเป็นไทย · ชื่อในโค้ดและ comment เป็นอังกฤษ |
+| Structure | Feature-first: `src/features/<feature>/{model,components,hooks}` + `index.ts`; shared logic lives in `src/core`, shared UI and i18n in `src/shared`. See [contributing/architecture.md](contributing/architecture.md) |
+| OOP | Logic lives in classes; domain objects are immutable and take `XxxProps` in their constructor |
+| One per file | One class or one component per file; the file is named after its export |
+| Length | At most 500 lines per file (`npm run loc`); split when responsibilities start to mix |
+| Naming | `PascalCase` for classes and components, `camelCase` for functions and variables, `name.data.ts` for content; names say what a thing does, e.g. `StageHighlighter`, `DetailResolver` |
+| Comments | One line on *why* or *what it is for*; never restate the code |
+| Imports | Import from a feature's or layer's `index.ts`; use `import type` for types; don't add a dependency for something a few lines can do |
+| Errors | Validate when objects are built (constructors, `CatalogFactory`) and throw errors that name the cause |
+| Styling | One CSS Module per feature; use the tokens in `src/app/globals.css` |
+| Language | Code, comments and docs in English. All user-facing text goes through i18n: UI strings in `src/shared/i18n/messages`, content as `{ en, th }`. See [contributing/i18n.md](contributing/i18n.md) |
 
-## แก้เนื้อหา AI-DLC
+## Changing AI-DLC content
 
-ดู [docs/content.md](docs/content.md)
+See [contributing/content.md](contributing/content.md).
 
-## Commit message
+## Commit messages
 
-ใช้ [Conventional Commits](https://www.conventionalcommits.org) เช่น `feat(flow): add gate tooltip`, `fix(catalog): reject unknown role`, `docs: explain rework routing`
+Use [Conventional Commits](https://www.conventionalcommits.org), e.g. `feat(flow): add gate tooltip`, `fix(catalog): reject unknown role`, `docs: explain rework routing`.

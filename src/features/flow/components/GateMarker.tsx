@@ -1,4 +1,5 @@
 import type { Gate, GateStatus } from "@/core/domain";
+import { useI18n } from "@/shared/i18n";
 import styles from "./Flow.module.css";
 
 interface GateMarkerProps {
@@ -9,16 +10,17 @@ interface GateMarkerProps {
 
 /** Explains a phase boundary and whether its verification runs. */
 export function GateMarker({ gate, status, profileKey }: GateMarkerProps) {
+  const { t, text } = useI18n();
   const note = !gate.isVerification
     ? ""
     : status === "skipped"
-      ? `ไม่มีใน ${profileKey} เพราะไม่รัน ${gate.closingStageId}`
-      : "ตรวจเอกสารครบ · traceability · ไม่มี artifact กำพร้า";
+      ? t.flow.gateSkipped(profileKey ?? "", gate.closingStageId ?? "")
+      : t.flow.gateChecks;
 
   return (
     <div className={styles.gate}>
       <span className={styles.gateLabel} data-status={status}>
-        {gate.label}
+        {text(gate.label)}
       </span>
       {note && <span>{note}</span>}
     </div>

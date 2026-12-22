@@ -1,12 +1,14 @@
+import { useI18n } from "@/shared/i18n";
 import styles from "./Explorer.module.css";
 
 /** Explains the visual marks on stage cards. */
 export function Legend() {
+  const { t } = useI18n();
   return (
     <ul className={styles.legend}>
-      <li className={styles.legendDimmed}>ไม่รันใน profile ที่เลือก</li>
-      <li className={styles.legendRole}>role ที่เลือกมีส่วนร่วม</li>
-      <li className={styles.legendRework}>ทางย้อนกลับ (เคสผิดพลาด)</li>
+      <li className={styles.legendDimmed}>{t.legend.dimmed}</li>
+      <li className={styles.legendRole}>{t.legend.role}</li>
+      <li className={styles.legendRework}>{t.legend.rework}</li>
     </ul>
   );
 }

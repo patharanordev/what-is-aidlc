@@ -1,12 +1,7 @@
 import type { Stage, StageId } from "@/core/domain";
-import type { ReworkMark, StageHighlight } from "../model";
+import { useI18n } from "@/shared/i18n";
+import type { StageHighlight } from "../model";
 import styles from "./Flow.module.css";
-
-const REWORK_BADGE: Record<Exclude<ReworkMark, null>, string> = {
-  from: "เจอปัญหาที่นี่",
-  to: "ย้อนมาที่นี่",
-  self: "แก้ใน stage เดิม",
-};
 
 interface StageCardProps {
   stage: Stage;
@@ -16,6 +11,7 @@ interface StageCardProps {
 
 /** One clickable stage; highlight flags are exposed as data attributes for CSS and tests. */
 export function StageCard({ stage, highlight, onSelect }: StageCardProps) {
+  const { t } = useI18n();
   return (
     <button
       type="button"
@@ -28,12 +24,12 @@ export function StageCard({ stage, highlight, onSelect }: StageCardProps) {
       data-rework={highlight.rework ?? undefined}
       onClick={() => onSelect(stage.id)}
     >
-      {highlight.rework && <span className={`${styles.badge} ${styles.badgeRework}`}>{REWORK_BADGE[highlight.rework]}</span>}
-      {highlight.documentMatch && <span className={`${styles.badge} ${styles.badgeDoc}`}>พบเอกสาร</span>}
+      {highlight.rework && <span className={`${styles.badge} ${styles.badgeRework}`}>{t.rework[highlight.rework]}</span>}
+      {highlight.documentMatch && <span className={`${styles.badge} ${styles.badgeDoc}`}>{t.flow.documentFound}</span>}
       <span className={styles.cardId}>{stage.id}</span>
       <span className={styles.cardName}>{stage.name}</span>
       <span className={styles.cardMeta}>
-        {stage.documents.length} เอกสาร · {stage.lead}
+        {t.flow.documentCount(stage.documents.length)} · {stage.lead}
       </span>
     </button>
   );

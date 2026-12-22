@@ -1,9 +1,10 @@
+import { LocalizedText, type LocalizedTextProps } from "@/core/i18n";
 import type { Profile } from "./Profile";
 import type { GateStatus, PhaseId, StageId } from "./types";
 
 export interface GateProps {
   afterPhase: PhaseId;
-  label: string;
+  label: LocalizedTextProps;
   /** Last stage of the phase; null when the boundary has no verification. */
   closingStageId: StageId | null;
 }
@@ -11,12 +12,12 @@ export interface GateProps {
 /** Boundary marker between two phases (phase boundary verification). */
 export class Gate {
   readonly afterPhase: PhaseId;
-  readonly label: string;
+  readonly label: LocalizedText;
   readonly closingStageId: StageId | null;
 
   constructor(props: GateProps) {
     this.afterPhase = props.afterPhase;
-    this.label = props.label;
+    this.label = new LocalizedText(props.label);
     this.closingStageId = props.closingStageId;
   }
 

@@ -1,6 +1,7 @@
 import type { Profile, ReworkCase, Stage, Term, UnitKind } from "@/core/domain";
 import type { Selection } from "@/features/explorer/model";
 import { UnitKindTable } from "@/features/glossary";
+import { useI18n } from "@/shared/i18n";
 import { DocumentList, KeyValueList, Pill } from "@/shared/ui";
 import styles from "./Detail.module.css";
 import { DetailLink } from "./DetailLink";
@@ -21,6 +22,8 @@ const UNIT_KIND_STAGES = new Set(["2.7", "3.1", "3.2", "3.3", "3.4"]);
 /** Everything about one stage: condition, profiles, documents, agents and people. */
 export function StageDetail(props: StageDetailProps) {
   const { stage, onNavigate } = props;
+  const { t, text } = useI18n();
+  const d = t.details;
   const running = new Set(props.runningProfiles.map((p) => p.key));
 
   return (
@@ -28,12 +31,10 @@ export function StageDetail(props: StageDetailProps) {
       <h3 className={styles.title}>
         {stage.id} · {stage.name}
       </h3>
-      <p className={styles.subtitle}>
-        Phase {stage.phaseId} · {props.phaseName}
-      </p>
-      <h4 className={styles.section}>เงื่อนไข</h4>
-      <div>{stage.condition}</div>
-      <h4 className={styles.section}>Profile ที่รัน stage นี้</h4>
+      <p className={styles.subtitle}>{d.phase(stage.phaseId, props.phaseName)}</p>
+      <h4 className={styles.section}>{d.condition}</h4>
+      <div>{text(stage.condition)}</div>
+      <h4 className={styles.section}>{d.profilesRunning}</h4>
       <div>
         {props.allProfiles.map((p) => (
           <Pill key={p.key} active={running.has(p.key)}>
@@ -41,12 +42,12 @@ export function StageDetail(props: StageDetailProps) {
           </Pill>
         ))}
       </div>
-      <h4 className={styles.section}>เอกสารที่ได้ ({stage.documents.length})</h4>
+      <h4 className={styles.section}>{d.documents(stage.documents.length)}</h4>
       <DocumentList documents={stage.documents} />
-      <h4 className={styles.section}>AI agent</h4>
-      <KeyValueList items={[["Lead", stage.lead], ["Support", stage.support]]} />
-      <h4 className={styles.section}>คนทำอะไร</h4>
-      <div>{stage.humanDuty}</div>
+      <h4 className={styles.section}>{d.agents}</h4>
+      <KeyValueList items={[[d.lead, stage.lead], [d.support, stage.support]]} />
+      <h4 className={styles.section}>{d.people}</h4>
+      <div>{text(stage.humanDuty)}</div>
       <div>
         {[...stage.roles].map((role) => (
           <Pill key={role}>{role}</Pill>
@@ -54,19 +55,19 @@ export function StageDetail(props: StageDetailProps) {
       </div>
       {stage.note && (
         <>
-          <h4 className={styles.section}>หมายเหตุ</h4>
-          <div>{stage.note}</div>
+          <h4 className={styles.section}>{d.note}</h4>
+          <div>{text(stage.note)}</div>
         </>
       )}
-      <h4 className={styles.section}>Gate</h4>
-      <div>{stage.isInitialization ? "ไม่มี gate" : "จบ stage ด้วย approval gate · Approve หรือ Request Changes"}</div>
+      <h4 className={styles.section}>{d.gate}</h4>
+      <div>{stage.isInitialization ? d.gateNone : d.gateApproval}</div>
       {props.terms.length > 0 && (
         <>
-          <h4 className={styles.section}>แนวคิดที่เกี่ยวข้อง</h4>
+          <h4 className={styles.section}>{d.relatedConcepts}</h4>
           <div>
             {props.terms.map((term) => (
               <Pill key={term.key} onClick={() => onNavigate({ kind: "term", key: term.key })}>
-                {term.title}
+                {text(term.title)}
               </Pill>
             ))}
           </div>
@@ -74,18 +75,18 @@ export function StageDetail(props: StageDetailProps) {
       )}
       {UNIT_KIND_STAGES.has(stage.id) && (
         <>
-          <h4 className={styles.section}>ผลของ unit kind</h4>
+          <h4 className={styles.section}>{d.unitKindEffect}</h4>
           <UnitKindTable kinds={props.unitKinds} />
         </>
       )}
       {props.reworkCases.length > 0 && (
         <>
-          <h4 className={styles.section}>ทางย้อนกลับที่เกี่ยวข้อง</h4>
+          <h4 className={styles.section}>{d.relatedRework}</h4>
           <ul className={styles.list}>
             {props.reworkCases.map((r) => (
               <li key={r.key}>
                 <DetailLink to={{ kind: "rework", key: r.key }} onNavigate={onNavigate}>
-                  {r.title}
+                  {text(r.title)}
                 </DetailLink>
               </li>
             ))}

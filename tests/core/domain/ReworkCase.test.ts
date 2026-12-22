@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { ReworkCase } from "@/core/domain";
+import { l } from "../../support/l";
 
-const rework = new ReworkCase({ key: "scope", title: "t", fromStageId: "3.5", toStageIds: ["2.3", "3.5"], effect: "e", decider: "d" });
+const rework = new ReworkCase({ key: "scope", title: l("t"), fromStageId: "3.5", toStageIds: ["2.3", "3.5"], effect: l("e"), decider: l("d") });
 
 describe("ReworkCase", () => {
   it("knows the stages it touches", () => {
@@ -16,6 +17,6 @@ describe("ReworkCase", () => {
   });
 
   it("requires at least one target", () => {
-    expect(() => new ReworkCase({ key: "k", title: "t", fromStageId: "1.1", toStageIds: [], effect: "e", decider: "d" })).toThrow(/target/i);
+    expect(() => new ReworkCase({ key: "k", title: l("t"), fromStageId: "1.1", toStageIds: [], effect: l("e"), decider: l("d") })).toThrow(/target/i);
   });
 });

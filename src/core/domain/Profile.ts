@@ -1,12 +1,13 @@
+import { LocalizedText, type LocalizedTextProps } from "@/core/i18n";
 import type { StageId } from "./types";
 
 export interface ProfileProps {
   key: string;
   command: string;
-  useWhen: string;
+  useWhen: LocalizedTextProps;
   /** "Depth / Test strategy", e.g. "Standard / Minimal". */
   depth: string;
-  avoidWhen: string;
+  avoidWhen: LocalizedTextProps;
   /** Stages run besides phase 0, which every profile runs. */
   stageIds: readonly StageId[];
 }
@@ -15,9 +16,9 @@ export interface ProfileProps {
 export class Profile {
   readonly key: string;
   readonly command: string;
-  readonly useWhen: string;
+  readonly useWhen: LocalizedText;
   readonly depth: string;
-  readonly avoidWhen: string;
+  readonly avoidWhen: LocalizedText;
   readonly stageIds: ReadonlySet<StageId>;
 
   constructor(props: ProfileProps) {
@@ -25,9 +26,9 @@ export class Profile {
     if (unique.size !== props.stageIds.length) throw new Error(`Profile ${props.key}: duplicate stage ids`);
     this.key = props.key;
     this.command = props.command;
-    this.useWhen = props.useWhen;
+    this.useWhen = new LocalizedText(props.useWhen);
     this.depth = props.depth;
-    this.avoidWhen = props.avoidWhen;
+    this.avoidWhen = new LocalizedText(props.avoidWhen);
     this.stageIds = unique;
   }
 

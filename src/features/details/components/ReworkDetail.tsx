@@ -1,6 +1,7 @@
 import type { AidlcCatalog } from "@/core/catalog";
 import type { ReworkCase } from "@/core/domain";
 import type { Selection } from "@/features/explorer/model";
+import { useI18n } from "@/shared/i18n";
 import { KeyValueList } from "@/shared/ui";
 import styles from "./Detail.module.css";
 import { DetailLink } from "./DetailLink";
@@ -13,6 +14,8 @@ interface ReworkDetailProps {
 
 /** Where a failure shows up, where the work goes back to, and who decides. */
 export function ReworkDetail({ rework, catalog, onNavigate }: ReworkDetailProps) {
+  const { t, text } = useI18n();
+  const d = t.details;
   const link = (id: string) => (
     <DetailLink key={id} to={{ kind: "stage", id }} onNavigate={onNavigate}>
       {id} {catalog.stage(id).name}
@@ -21,18 +24,18 @@ export function ReworkDetail({ rework, catalog, onNavigate }: ReworkDetailProps)
 
   return (
     <>
-      <h3 className={styles.title}>{rework.title}</h3>
-      {rework.example && <p className={styles.subtitle}>{rework.example}</p>}
+      <h3 className={styles.title}>{text(rework.title)}</h3>
+      {rework.example && <p className={styles.subtitle}>{text(rework.example)}</p>}
       <KeyValueList
         items={[
-          ["เจอที่", link(rework.fromStageId)],
-          ["ย้อนไปที่", <div key="to">{rework.toStageIds.map((id) => <div key={id}>{link(id)}</div>)}</div>],
-          ["ใครตัดสิน", rework.decider],
+          [d.foundAt, link(rework.fromStageId)],
+          [d.goesBackTo, <div key="to">{rework.toStageIds.map((id) => <div key={id}>{link(id)}</div>)}</div>],
+          [d.decides, text(rework.decider)],
         ]}
       />
-      <h4 className={styles.section}>เกิดอะไรขึ้น</h4>
-      <div>{rework.effect}</div>
-      <p className={styles.note}>ก่อนเขียนทับ framework จะ copy เอกสารเดิมเก็บใน archive ตามวันที่เสมอ</p>
+      <h4 className={styles.section}>{d.whatHappens}</h4>
+      <div>{text(rework.effect)}</div>
+      <p className={styles.note}>{d.archiveNote}</p>
     </>
   );
 }

@@ -1,63 +1,64 @@
 # What is AI-DLC
 
-เว็บแบบ interactive ที่อธิบาย **AI-DLC (AI-Driven Development Lifecycle)** ทุก stage ตั้งแต่ต้นจนจบ ว่าแต่ละ stage ได้เอกสารอะไร ใคร (AI agent และคน) ทำอะไร และถ้าผิดพลาดต้องย้อนกลับไปที่ไหน อิงเครื่องมือ [awslabs/aidlc-workflows](https://github.com/awslabs/aidlc-workflows) v2 และ whitepaper *AI-DLC Method Definition*
+An interactive web app that explains **AI-DLC (AI-Driven Development Lifecycle)** from start to finish: what each stage produces, who does what (AI agents and people), and where work goes back to when something goes wrong. It follows the [awslabs/aidlc-workflows](https://github.com/awslabs/aidlc-workflows) v2 tooling and the *AI-DLC Method Definition* whitepaper.
 
 ## Features
 
-- **Flow ทั้ง 5 phase, 33 stage** คลิก stage เพื่อดูเงื่อนไข เอกสาร agent และคนที่เกี่ยวข้อง
-- **เลือก profile** (11 แบบ เช่น feature, bugfix, poc) แล้วดูว่ารัน stage ไหน ได้เอกสารอะไร และมี verification gate ไหน
-- **กรองตาม role** (เลือกได้หลาย role) เพื่อดูว่าคนนั้นต้องเข้า stage ไหน
-- **ค้นชื่อเอกสาร** แล้วไฮไลต์ stage ที่สร้างเอกสารนั้น
-- **เคสผิดพลาด 15 เคส** พร้อมเส้นชี้ทางย้อนกลับ
-- **แนวคิดหลัก** Intent → Unit → Story → Bolt, unit kinds และความต่างระหว่าง whitepaper กับ v2
-- รองรับมือถือ (panel เป็น bottom sheet) และ dark mode
+- **All 5 phases and 33 stages**: click a stage to see when it runs, its documents, agents and people
+- **Profiles**: pick one of 11 (feature, bugfix, poc …) to see which stages run, which documents come out and which verification gates apply
+- **Role filter**: pick one or more roles to see which stages each person joins
+- **Document search**: type a file name to highlight the stage that produces it
+- **15 failure cases** with arrows showing the path back
+- **Core concepts**: Intent → Unit → Story → Bolt, unit kinds, and whitepaper vs v2 differences
+- **English and Thai** (remembers your choice), mobile layout with a bottom sheet, dark mode
 
 ## Usage
 
-1. เปิดหน้าเว็บ (ดู [Install](#install))
-2. คลิกการ์ด **stage** หรือคำใน **แนวคิดหลัก** เพื่อดูรายละเอียดใน panel ด้านขวา
-3. เลือก **Profile** ด้านบน stage ที่ไม่รันจะจางลง
-4. เลือก **Role** หรือพิมพ์ชื่อเอกสารในช่อง **ค้นเอกสาร**
-5. คลิกปุ่มใน **เคสผิดพลาดและทางย้อนกลับ** เพื่อดูเส้นย้อนกลับ
+1. Open the app (see [Install](#install)).
+2. Click a **stage** card or a **core concept** to see details in the side panel.
+3. Pick a **Profile** at the top; stages it skips fade out.
+4. Pick a **Role**, or type a file name in **Find document**.
+5. Click an item under **Failure cases and paths back** to see the arrow.
+6. Switch language with **English / ไทย** in the top-right corner.
 
 ## Prerequisites
 
-- Node.js 20.9 ขึ้นไป
-- npm 10 ขึ้นไป
+- Node.js 20.9 or later
+- npm 10 or later
 
 ## Install
 
 ```bash
 npm install
-npm run dev          # http://localhost:3000
+npm run dev          # http://localhost:3101
 ```
 
-Build เป็น static site (ได้โฟลเดอร์ `out/` ไป host ที่ไหนก็ได้):
+Build a static site (the `out/` folder can be hosted anywhere):
 
 ```bash
 npm run build
-npx serve out        # หรือ static server ใดก็ได้
+npx serve out        # or any static file server
 ```
 
-ตรวจก่อน commit:
+Check before committing:
 
 ```bash
-npm run check        # typecheck + test + ตรวจความยาวไฟล์
+npm run check        # typecheck + tests + file length check
 ```
 
 ## Project structure
 
 ```text
 src/
-  app/          Next.js route และ layout
-  core/         domain class, catalog, เนื้อหา AI-DLC
-  features/     หนึ่งโฟลเดอร์ต่อ feature (model + components)
-  shared/ui/    component เล็กที่ใช้ร่วม
-tests/          test จัดโฟลเดอร์เหมือน src/
-docs/           อธิบายการทำงาน พร้อม diagram
+  app/          Next.js route and layout
+  core/         domain classes, catalog, i18n primitives, AI-DLC content
+  features/     one folder per feature (model + components)
+  shared/       shared UI components and i18n (messages, provider)
+tests/          tests, mirroring src/
+contributing/   how the code works, with diagrams
 ```
 
-รายละเอียดอยู่ใน [docs/](docs/README.md) · หาไฟล์จากหน้าที่ได้ที่ [docs/source-index.md](docs/source-index.md) · วิธีร่วมพัฒนาอยู่ใน [CONTRIBUTING.md](CONTRIBUTING.md)
+Details are in [contributing/](contributing/README.md). Find a file by what it does in [contributing/source-index.md](contributing/source-index.md). How to contribute is in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

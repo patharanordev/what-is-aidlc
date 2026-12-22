@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { Profile } from "@/core/domain";
+import { l } from "../../support/l";
 
-const profile = new Profile({ key: "bugfix", command: "/aidlc bugfix", useWhen: "u", depth: "Minimal", avoidWhen: "—", stageIds: ["2.1", "3.5"] });
+const profile = new Profile({ key: "bugfix", command: "/aidlc bugfix", useWhen: l("u"), depth: "Minimal", avoidWhen: l("—"), stageIds: ["2.1", "3.5"] });
 
 describe("Profile", () => {
   it("runs its own stages and always runs initialization", () => {
@@ -15,6 +16,6 @@ describe("Profile", () => {
   });
 
   it("rejects duplicate stage ids", () => {
-    expect(() => new Profile({ key: "x", command: "c", useWhen: "u", depth: "d", avoidWhen: "a", stageIds: ["1.1", "1.1"] })).toThrow(/duplicate/i);
+    expect(() => new Profile({ key: "x", command: "c", useWhen: l("u"), depth: "d", avoidWhen: l("a"), stageIds: ["1.1", "1.1"] })).toThrow(/duplicate/i);
   });
 });

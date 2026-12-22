@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { Stage } from "@/core/domain";
+import { l } from "../../support/l";
 
 const make = (id: string, documents = ["requirements.md", "Story-Map.md"]) =>
-  new Stage({ id, name: "N", condition: "c", documents, lead: "l", support: "s", humanDuty: "h", roles: ["PO"] });
+  new Stage({ id, name: "N", condition: l("c"), documents, lead: "l", support: "s", humanDuty: l("h"), roles: ["PO"] });
 
 describe("Stage", () => {
   it("derives its phase from the id", () => {

@@ -16,7 +16,7 @@ describe("AidlcCatalog", () => {
   });
 
   it("finds the gate that follows a phase", () => {
-    expect(catalog.gateAfter(1)?.label).toBe("Gate 1");
+    expect(catalog.gateAfter(1)?.label.in("en")).toBe("Gate 1");
     expect(catalog.gateAfter(2)).toBeUndefined();
   });
 

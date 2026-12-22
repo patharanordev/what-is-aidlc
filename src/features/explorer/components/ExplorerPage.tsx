@@ -8,6 +8,7 @@ import { FilterBar } from "@/features/filters";
 import { FlowBoard } from "@/features/flow";
 import { ConceptBar } from "@/features/glossary";
 import { ReworkArrows, ReworkList } from "@/features/rework";
+import { LanguageSwitcher, useI18n } from "@/shared/i18n";
 import { useExplorer } from "../hooks/useExplorer";
 import styles from "./Explorer.module.css";
 import { Legend } from "./Legend";
@@ -18,6 +19,7 @@ const CHAIN_KEYS = ["intent", "unit", "story", "bolt"] as const;
 /** Root client component: wires state, filters, flow, rework paths and the detail panel. */
 export function ExplorerPage({ catalog = defaultCatalog }: { catalog?: AidlcCatalog }) {
   const { state, actions } = useExplorer();
+  const { t } = useI18n();
   const boardRef = useRef<HTMLDivElement>(null);
   const resolver = useMemo(() => new DetailResolver(catalog), [catalog]);
   const [chain, extras] = useMemo(() => splitTerms(catalog.terms), [catalog]);
@@ -29,10 +31,11 @@ export function ExplorerPage({ catalog = defaultCatalog }: { catalog?: AidlcCata
   return (
     <>
       <header className={styles.header}>
-        <h1 className={styles.title}>AI-DLC flow · ทุก stage ตั้งแต่ต้นจนจบ</h1>
-        <p className={styles.subtitle}>
-          อิง awslabs/aidlc-workflows v2 และ AI-DLC Method Definition · คลิก stage เพื่อดูเอกสารและ role
-        </p>
+        <div className={styles.titleRow}>
+          <h1 className={styles.title}>{t.app.title}</h1>
+          <LanguageSwitcher />
+        </div>
+        <p className={styles.subtitle}>{t.app.subtitle}</p>
         <FilterBar
           profiles={catalog.profiles}
           roles={catalog.roles}
@@ -56,9 +59,7 @@ export function ExplorerPage({ catalog = defaultCatalog }: { catalog?: AidlcCata
             overlay={<ReworkArrows boardRef={boardRef} rework={selectedRework} />}
           />
           <ReworkList cases={catalog.reworkCases} selectedKey={selectedRework?.key ?? null} onSelect={actions.selectRework} />
-          <p className={styles.note}>
-            ตาราง role เป็นการ map ที่แนะนำ ไม่ใช่ข้อกำหนดของ framework · v2 มี 33 stage รวม phase 0 (profile นับ 30)
-          </p>
+          <p className={styles.note}>{t.app.footnote}</p>
         </main>
         <DetailPanel
           view={resolver.resolve(state)}

@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { Gate, Profile } from "@/core/domain";
+import { l } from "../../support/l";
 
-const gate = new Gate({ afterPhase: 1, label: "Gate 1", closingStageId: "1.7" });
-const withClosing = new Profile({ key: "a", command: "c", useWhen: "u", depth: "d", avoidWhen: "-", stageIds: ["1.7"] });
-const without = new Profile({ key: "b", command: "c", useWhen: "u", depth: "d", avoidWhen: "-", stageIds: ["2.1"] });
+const gate = new Gate({ afterPhase: 1, label: l("Gate 1"), closingStageId: "1.7" });
+const withClosing = new Profile({ key: "a", command: "c", useWhen: l("u"), depth: "d", avoidWhen: l("-"), stageIds: ["1.7"] });
+const without = new Profile({ key: "b", command: "c", useWhen: l("u"), depth: "d", avoidWhen: l("-"), stageIds: ["2.1"] });
 
 describe("Gate", () => {
   it("is neutral when no profile is chosen", () => {
@@ -16,7 +17,7 @@ describe("Gate", () => {
   });
 
   it("treats a gate without closing stage as informational", () => {
-    const none = new Gate({ afterPhase: 0, label: "none", closingStageId: null });
+    const none = new Gate({ afterPhase: 0, label: l("none"), closingStageId: null });
     expect(none.isVerification).toBe(false);
     expect(none.statusFor(without)).toBe("neutral");
   });

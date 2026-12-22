@@ -1,5 +1,6 @@
 import { Fragment } from "react";
 import type { Term } from "@/core/domain";
+import { useI18n } from "@/shared/i18n";
 import styles from "./Glossary.module.css";
 
 interface ConceptBarProps {
@@ -13,19 +14,20 @@ interface ConceptBarProps {
 
 /** Clickable glossary of core AI-DLC concepts. */
 export function ConceptBar({ chain, extras, selectedKey, onSelect }: ConceptBarProps) {
+  const { t, text } = useI18n();
   const button = (term: Term) => (
     <button type="button" className={styles.term} aria-pressed={term.key === selectedKey} onClick={() => onSelect(term.key)}>
-      <span className={styles.termTitle}>{term.title}</span>
-      <span className={styles.termSummary}>{term.summary}</span>
+      <span className={styles.termTitle}>{text(term.title)}</span>
+      <span className={styles.termSummary}>{text(term.summary)}</span>
     </button>
   );
 
   return (
     <section className={styles.bar} aria-labelledby="concepts-title">
       <h2 id="concepts-title" className={styles.title}>
-        แนวคิดหลัก: Intent → Unit → Bolt
+        {t.concepts.title}
       </h2>
-      <p className={styles.hint}>คลิกคำเพื่อดูความหมาย · Unit กับ unit of work คือสิ่งเดียวกัน</p>
+      <p className={styles.hint}>{t.concepts.hint}</p>
       <div className={styles.chain}>
         {chain.map((term, index) => (
           <Fragment key={term.key}>

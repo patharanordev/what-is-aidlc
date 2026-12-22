@@ -3,14 +3,14 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "AI-DLC flow · ทุก stage ตั้งแต่ต้นจนจบ",
+  title: "AI-DLC flow · every stage, end to end",
   description: "Interactive explorer of AI-DLC phases, stages, documents, roles and rework paths.",
 };
 
-/** Root HTML shell (Thai language, global tokens). */
+/** Root HTML shell; I18nProvider updates the lang attribute after the locale is known. */
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="th">
+    <html lang="en">
       <body>{children}</body>
     </html>
   );

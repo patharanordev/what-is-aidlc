@@ -1,5 +1,6 @@
 import type { Profile, Role, Stage } from "@/core/domain";
 import type { Selection } from "@/features/explorer/model";
+import { useI18n } from "@/shared/i18n";
 import styles from "./Detail.module.css";
 import { DetailLink } from "./DetailLink";
 
@@ -12,23 +13,23 @@ interface RolesDetailProps {
 
 /** Stages the chosen roles take part in. */
 export function RolesDetail({ roles, stages, profile, onNavigate }: RolesDetailProps) {
+  const { t, text } = useI18n();
+  const d = t.details;
   return (
     <>
-      <h3 className={styles.title}>Role: {roles.join(", ")}</h3>
-      <p className={styles.subtitle}>
-        {stages.length} stage ที่ต้องเข้าร่วม{profile ? ` ใน profile ${profile.key}` : ""}
-      </p>
+      <h3 className={styles.title}>{d.rolesTitle(roles.join(", "))}</h3>
+      <p className={styles.subtitle}>{d.rolesCount(stages.length, profile?.key ?? "")}</p>
       <ul className={styles.list}>
         {stages.map((stage) => (
           <li key={stage.id}>
             <DetailLink to={{ kind: "stage", id: stage.id }} onNavigate={onNavigate}>
               <b>{stage.id}</b> {stage.name}
             </DetailLink>
-            <div className={styles.muted}>{stage.humanDuty}</div>
+            <div className={styles.muted}>{text(stage.humanDuty)}</div>
           </li>
         ))}
       </ul>
-      <p className={styles.note}>whitepaper ให้มี role น้อยที่สุด รายการนี้คือคนที่ sign-off เมื่อจำเป็น ไม่ใช่ต้องเข้าทุก stage</p>
+      <p className={styles.note}>{d.rolesNote}</p>
     </>
   );
 }
