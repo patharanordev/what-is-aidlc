@@ -1,0 +1,1 @@
+export { catalogData } from "./catalogData";

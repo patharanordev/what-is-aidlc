@@ -1,0 +1,59 @@
+.board { position: relative; padding-right: 64px; }
+
+.phase {
+  position: relative;
+  z-index: 1;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--phase-color);
+  border-radius: 12px;
+  padding: 12px;
+}
+.phaseTitle { font-size: 15px; margin: 0; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.phaseLabel { color: var(--phase-color); }
+.phaseDesc { color: var(--muted); font-size: 12.5px; margin: 2px 0 10px; }
+.stages { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+
+.card {
+  position: relative;
+  text-align: left;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  border-radius: var(--radius);
+  padding: 8px 10px;
+  cursor: pointer;
+  transition: opacity 0.15s, box-shadow 0.15s, border-color 0.15s;
+}
+.card:hover { border-color: var(--phase-color); }
+.cardId { display: block; font-size: 12px; font-weight: 700; color: var(--phase-color); }
+.cardName { display: block; font-size: 13.5px; font-weight: 600; line-height: 1.3; }
+.cardMeta { display: block; font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+
+.card[data-dimmed="true"] { opacity: 0.28; border-style: dashed; }
+.card[data-role-match="true"] { box-shadow: 0 0 0 2px var(--ink); }
+.card[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.card[aria-pressed="true"][data-role-match="true"] { box-shadow: 0 0 0 2px var(--accent), 0 0 0 4px var(--ink); }
+.card[data-rework="from"], .card[data-rework="self"] { border-color: var(--back); background: var(--back-soft); }
+.card[data-rework="to"], .card[data-rework="self"] { box-shadow: 0 0 0 2px var(--back); }
+
+.badge {
+  position: absolute;
+  top: -8px;
+  padding: 0 6px;
+  border-radius: 6px;
+  font-size: 10.5px;
+  color: #fff;
+}
+.badgeRework { left: 8px; background: var(--back); }
+.badgeDoc { right: 8px; background: var(--warn); }
+
+.gate { position: relative; z-index: 1; display: flex; align-items: center; gap: 10px; margin-left: 26px; padding: 6px 0; font-size: 12.5px; color: var(--muted); }
+.gate::before { content: ""; width: 2px; height: 28px; background: var(--line); }
+.gateLabel { border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 1px 8px; }
+.gateLabel[data-status="active"] { border-color: var(--ok); color: var(--ok); }
+.gateLabel[data-status="skipped"] { text-decoration: line-through; opacity: 0.6; }
+
+@media (max-width: 900px) {
+  .board { padding-right: 40px; }
+  .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

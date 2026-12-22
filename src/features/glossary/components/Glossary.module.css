@@ -1,0 +1,26 @@
+.bar { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 14px; }
+.title { font-size: 15px; margin: 0 0 4px; }
+.hint { color: var(--muted); font-size: 12.5px; margin: 0 0 10px; }
+.chain { display: flex; align-items: stretch; gap: 6px; flex-wrap: wrap; }
+.extras { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.arrow { align-self: center; color: var(--muted); font-size: 18px; }
+
+.term {
+  text-align: left;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  border-radius: var(--radius);
+  padding: 7px 10px;
+  cursor: pointer;
+  min-width: 120px;
+  flex: 1;
+}
+.extras .term { flex: 0 1 auto; }
+.term[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.termTitle { display: block; font-size: 13.5px; font-weight: 600; }
+.termSummary { font-size: 11.5px; color: var(--muted); }
+
+.table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin-top: 6px; }
+.table th, .table td { border: 1px solid var(--line); padding: 4px 6px; text-align: left; vertical-align: top; }
+.table th { background: var(--chip); font-weight: 600; }
+.table code { white-space: nowrap; word-break: keep-all; }
