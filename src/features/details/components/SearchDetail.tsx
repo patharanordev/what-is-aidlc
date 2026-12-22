@@ -1,7 +1,7 @@
 import type { Selection } from "@/features/explorer/model";
 import type { SearchResult } from "@/features/search/model";
 import { useI18n } from "@/shared/i18n";
-import { DocumentList } from "@/shared/ui";
+import { SampleDocumentList } from "@/features/samples";
 import styles from "./Detail.module.css";
 import { DetailLink } from "./DetailLink";
 
@@ -24,7 +24,7 @@ export function SearchDetail({ result, onNavigate }: SearchDetailProps) {
             <DetailLink to={{ kind: "stage", id: stage.id }} onNavigate={onNavigate}>
               <b>{stage.id}</b> {stage.name}
             </DetailLink>
-            <DocumentList documents={documents} />
+            <SampleDocumentList documents={documents} />
           </li>
         ))}
       </ul>

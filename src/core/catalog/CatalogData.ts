@@ -1,5 +1,5 @@
 import type {
-  GateProps, PhaseProps, ProfileProps, ReworkCaseProps, Role,
+  DocumentSampleProps, GateProps, PhaseProps, ProfileProps, ReworkCaseProps, Role,
   SharedDocumentProps, StageProps, TermProps, UnitKindProps,
 } from "@/core/domain";
 
@@ -14,4 +14,6 @@ export interface CatalogData {
   terms: readonly TermProps[];
   unitKinds: readonly UnitKindProps[];
   sharedDocuments: readonly SharedDocumentProps[];
+  /** Example files for some document names. */
+  samples: readonly DocumentSampleProps[];
 }

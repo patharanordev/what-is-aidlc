@@ -3,6 +3,7 @@
 .title { font-size: 18px; margin: 0 0 2px; }
 .subtitle { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
 .layout { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 16px; padding: 16px; align-items: start; }
+.layout[data-sample-open="true"] { grid-template-columns: minmax(0, 1fr) 340px clamp(320px, 32vw, 480px); }
 .note { font-size: 12px; color: var(--muted); margin-top: 10px; }
 
 .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--muted); margin: 0 0 10px; padding: 0; list-style: none; }
@@ -15,5 +16,5 @@
   .header { padding: 8px 12px; }
   .title { font-size: 16px; margin-bottom: 6px; }
   .subtitle { display: none; }
-  .layout { grid-template-columns: 1fr; padding: 12px; }
+  .layout, .layout[data-sample-open="true"] { grid-template-columns: 1fr; padding: 12px; }
 }

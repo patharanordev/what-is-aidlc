@@ -20,4 +20,12 @@ describe("defaultCatalog", () => {
     const closing = defaultCatalog.gates.filter((g) => g.isVerification).map((g) => g.closingStageId);
     expect(closing).toEqual(["1.7", "2.9", "3.7"]);
   });
+
+  it("has a sample for the state file, the audit trail and every sample file has content", () => {
+    expect(defaultCatalog.findSample("aidlc-state.md")).toBeDefined();
+    expect(defaultCatalog.findSample("audit/<host>-<clone>.md")).toBeDefined();
+    for (const sample of defaultCatalog.samples) {
+      for (const file of sample.files) expect(file.content.trim(), file.path).not.toBe("");
+    }
+  });
 });

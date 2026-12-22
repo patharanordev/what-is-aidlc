@@ -1,6 +1,7 @@
 import type { AidlcCatalog } from "@/core/catalog";
 import type { Selection } from "@/features/explorer/model";
 import { useI18n } from "@/shared/i18n";
+import { Button } from "@/shared/ui/shadcn";
 import type { DetailView } from "../model";
 import styles from "./Detail.module.css";
 import { HomeDetail } from "./HomeDetail";
@@ -25,9 +26,9 @@ export function DetailPanel({ view, catalog, open, onClose, onNavigate }: Detail
   const { t } = useI18n();
   return (
     <aside className={styles.panel} aria-label={t.details.label} aria-live="polite" data-open={open}>
-      <button type="button" className={styles.close} onClick={onClose}>
+      <Button variant="outline" size="sm" className={styles.close} onClick={onClose}>
         {t.details.close}
-      </button>
+      </Button>
       <DetailBody view={view} catalog={catalog} onNavigate={onNavigate} />
     </aside>
   );

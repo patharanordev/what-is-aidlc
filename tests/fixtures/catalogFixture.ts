@@ -33,4 +33,8 @@ export const catalogFixture: CatalogData = {
   ],
   unitKinds: [{ key: "service", meaning: l("backend"), effect: l("all NFR") }],
   sharedDocuments: [{ path: "audit/<host>.md", scope: l("record"), purpose: l("audit trail") }],
+  samples: [
+    { documents: ["requirements.md"], files: [{ path: "r/requirements.md", content: "# Requirements\n", fidelity: "named", note: l("ids are ours") }] },
+    { documents: ["audit/<host>.md"], files: [{ path: "r/audit/pc.md", content: "## Stage Start\n", fidelity: "documented", note: l("one block per event") }] },
+  ],
 };

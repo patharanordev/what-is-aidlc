@@ -1,6 +1,6 @@
 import type { Role } from "@/core/domain";
 import { useI18n } from "@/shared/i18n";
-import { Chip } from "@/shared/ui";
+import { ToggleGroup, ToggleGroupItem } from "@/shared/ui/shadcn";
 import styles from "./FilterBar.module.css";
 
 interface RoleFilterProps {
@@ -9,15 +9,34 @@ interface RoleFilterProps {
   onToggle: (role: Role) => void;
 }
 
-/** Multi-choice chips for human roles. */
+/** Multiple choice: one toggle per human role. */
 export function RoleFilter({ roles, selected, onToggle }: RoleFilterProps) {
   const { t } = useI18n();
+  const onValueChange = (values: string[]) => {
+    const next = new Set(values);
+    const changed = roles.find((role) => next.has(role) !== selected.has(role));
+    if (changed) onToggle(changed);
+  };
   return (
-    <div className={styles.row} role="group" aria-label={t.filters.role}>
-      <span className={styles.label}>{t.filters.role}</span>
-      {roles.map((role) => (
-        <Chip key={role} label={role} variant="ink" pressed={selected.has(role)} onToggle={() => onToggle(role)} />
-      ))}
+    <div className={styles.row}>
+      <span className={styles.label} aria-hidden>
+        {t.filters.role}
+      </span>
+      <ToggleGroup
+        type="multiple"
+        variant="ink"
+        size="sm"
+        aria-label={t.filters.role}
+        className={styles.options}
+        value={[...selected]}
+        onValueChange={onValueChange}
+      >
+        {roles.map((role) => (
+          <ToggleGroupItem key={role} value={role}>
+            {role}
+          </ToggleGroupItem>
+        ))}
+      </ToggleGroup>
     </div>
   );
 }

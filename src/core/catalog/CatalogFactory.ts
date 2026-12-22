@@ -1,5 +1,5 @@
 import {
-  Gate, Phase, Profile, ReworkCase, SharedDocument, Stage, Term, UnitKind,
+  DocumentSample, Gate, Phase, Profile, ReworkCase, SharedDocument, Stage, Term, UnitKind,
   type StageId,
 } from "@/core/domain";
 import { AidlcCatalog } from "./AidlcCatalog";
@@ -23,6 +23,8 @@ export class CatalogFactory {
     this.checkStages(stages);
     this.checkProfiles(stageIds);
     this.checkReferences(stageIds);
+    const samples = this.collect(this.data.samples, (s) => new DocumentSample(s), "sample");
+    this.checkSamples(samples, stages);
     if (this.issues.length > 0) throw new CatalogValidationError(this.issues);
 
     return new AidlcCatalog({
@@ -35,6 +37,7 @@ export class CatalogFactory {
       terms: this.data.terms.map((t) => new Term(t)),
       unitKinds: this.data.unitKinds.map((k) => new UnitKind(k)),
       sharedDocuments: this.data.sharedDocuments.map((d) => new SharedDocument(d)),
+      samples,
     });
   }
 
@@ -85,6 +88,17 @@ export class CatalogFactory {
       this.requireStages(`rework ${rework.key}`, [rework.fromStageId, ...rework.toStageIds], stageIds);
     }
     for (const term of this.data.terms) this.requireStages(`term ${term.key}`, term.stageIds, stageIds);
+  }
+
+  /** Every sample must explain a document some stage or shared file names, and only once. */
+  private checkSamples(samples: readonly DocumentSample[], stages: readonly Stage[]): void {
+    const known = new Set([...stages.flatMap((s) => s.documents), ...this.data.sharedDocuments.map((d) => d.path)]);
+    const seen = new Set<string>();
+    for (const name of samples.flatMap((s) => s.documents)) {
+      if (!known.has(name)) this.issues.push(`sample: no stage or shared file lists "${name}"`);
+      if (seen.has(name)) this.issues.push(`sample: more than one sample for "${name}"`);
+      seen.add(name);
+    }
   }
 
   private requireStages(owner: string, ids: readonly StageId[], known: ReadonlySet<StageId>): void {

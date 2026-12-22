@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import styles from "./ui.module.css";
+import { Badge } from "./shadcn";
 
 interface PillProps {
   children: ReactNode;
@@ -8,18 +8,22 @@ interface PillProps {
   onClick?: () => void;
 }
 
-/** Small rounded tag; clickable when onClick is set. */
+/** Small rounded tag (a shadcn Badge); clickable when onClick is set. */
 export function Pill({ children, active = false, onClick }: PillProps) {
+  const variant = active || onClick ? "accent" : "outline";
+  const className = "mr-1 mb-1 rounded-full font-normal";
   if (onClick) {
     return (
-      <button type="button" className={styles.pill} data-active={active} onClick={onClick}>
-        {children}
-      </button>
+      <Badge asChild variant={variant} className={`${className} cursor-pointer hover:bg-primary/10`} data-active={active}>
+        <button type="button" onClick={onClick}>
+          {children}
+        </button>
+      </Badge>
     );
   }
   return (
-    <span className={styles.pill} data-active={active}>
+    <Badge variant={variant} className={className} data-active={active}>
       {children}
-    </span>
+    </Badge>
   );
 }

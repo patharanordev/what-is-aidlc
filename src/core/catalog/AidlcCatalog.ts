@@ -1,6 +1,6 @@
 import {
   Stage,
-  type Gate, type Phase, type PhaseId, type Profile, type ReworkCase, type Role,
+  type DocumentSample, type Gate, type Phase, type PhaseId, type Profile, type ReworkCase, type Role,
   type SharedDocument, type StageId, type Term, type UnitKind,
 } from "@/core/domain";
 
@@ -14,6 +14,7 @@ export interface AidlcCatalogParts {
   terms: readonly Term[];
   unitKinds: readonly UnitKind[];
   sharedDocuments: readonly SharedDocument[];
+  samples: readonly DocumentSample[];
 }
 
 /** Read-only aggregate of all AI-DLC content with indexed lookups. Build it via CatalogFactory. */
@@ -27,12 +28,14 @@ export class AidlcCatalog {
   readonly terms: readonly Term[];
   readonly unitKinds: readonly UnitKind[];
   readonly sharedDocuments: readonly SharedDocument[];
+  readonly samples: readonly DocumentSample[];
 
   private readonly stagesById: ReadonlyMap<StageId, Stage>;
   private readonly stagesByPhase: ReadonlyMap<PhaseId, readonly Stage[]>;
   private readonly profilesByKey: ReadonlyMap<string, Profile>;
   private readonly reworkByKey: ReadonlyMap<string, ReworkCase>;
   private readonly termsByKey: ReadonlyMap<string, Term>;
+  private readonly samplesByDocument: ReadonlyMap<string, DocumentSample>;
 
   constructor(parts: AidlcCatalogParts) {
     this.roles = parts.roles;
@@ -44,12 +47,14 @@ export class AidlcCatalog {
     this.terms = parts.terms;
     this.unitKinds = parts.unitKinds;
     this.sharedDocuments = parts.sharedDocuments;
+    this.samples = parts.samples;
 
     this.stagesById = new Map(this.stages.map((s) => [s.id, s]));
     this.stagesByPhase = AidlcCatalog.groupByPhase(this.stages);
     this.profilesByKey = new Map(parts.profiles.map((p) => [p.key, p]));
     this.reworkByKey = new Map(parts.reworkCases.map((r) => [r.key, r]));
     this.termsByKey = new Map(parts.terms.map((t) => [t.key, t]));
+    this.samplesByDocument = new Map(parts.samples.flatMap((s) => s.documents.map((d) => [d, s] as const)));
   }
 
   findStage(id: StageId): Stage | undefined {
@@ -74,6 +79,11 @@ export class AidlcCatalog {
 
   findTerm(key: string): Term | undefined {
     return this.termsByKey.get(key);
+  }
+
+  /** Example files for a document name as stages and shared files list it. */
+  findSample(documentName: string): DocumentSample | undefined {
+    return this.samplesByDocument.get(documentName);
   }
 
   stagesOf(phaseId: PhaseId): readonly Stage[] {

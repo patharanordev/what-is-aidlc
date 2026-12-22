@@ -1,7 +1,9 @@
+export { DocumentSample, type DocumentSampleProps } from "./DocumentSample";
 export { Gate, type GateProps } from "./Gate";
 export { Phase, type PhaseProps } from "./Phase";
 export { Profile, type ProfileProps } from "./Profile";
 export { ReworkCase, type ReworkCaseProps } from "./ReworkCase";
+export { FIDELITIES, SampleFile, type Fidelity, type SampleFileProps } from "./SampleFile";
 export { SharedDocument, type SharedDocumentProps } from "./SharedDocument";
 export { Stage, type StageProps } from "./Stage";
 export { Term, type TermBullets, type TermProps } from "./Term";

@@ -2,6 +2,8 @@
 
 The app is a Next.js (App Router) static export. It has no server logic: all content is static and built into the code.
 
+UI building blocks: [React Flow](https://reactflow.dev) draws the flow, [shadcn/ui](https://ui.shadcn.com) components (on Radix UI and Tailwind CSS v4) are used for buttons, toggles, tabs, badges and inputs, and [lucide-react](https://lucide.dev) supplies the icons. Layout that is specific to a feature stays in CSS Modules.
+
 ## Layers
 
 The code has three layers. Upper layers may depend on lower ones, never the reverse.
@@ -10,10 +12,10 @@ The code has three layers. Upper layers may depend on lower ones, never the reve
 flowchart TB
   app["src/app<br/>route + layout"] --> features
   subgraph features["src/features (feature-first)"]
-    explorer --> filters & flow & glossary & rework & details
-    details --> search
+    explorer --> filters & flow & glossary & rework & details & samples
+    details --> search & samples
   end
-  features --> shared["src/shared<br/>ui (Chip, Pill …) · i18n (provider, messages)"]
+  features --> shared["src/shared<br/>ui (Pill …) · ui/shadcn · hooks · lib · i18n"]
   features --> core
   shared --> core
   subgraph core["src/core"]
@@ -32,6 +34,8 @@ flowchart TB
 | `core/catalog` | Validates references and builds the indexed `AidlcCatalog` | import features |
 | `features/*` | One folder per feature: `model/` (pure logic) and `components/` (React) | let `model/` import React |
 | `shared/ui` | Small components that know nothing about the domain | import features |
+| `shared/ui/shadcn` | shadcn/ui components (Button, Badge, Input, Tabs, Toggle, ToggleGroup) | import anything outside `shared` |
+| `shared/hooks`, `shared/lib` | `useMediaQuery`, `useElementWidth`; `cn()` for class names | import features |
 | `shared/i18n` | UI messages, locale preference, provider, `useI18n`, language switcher | import features |
 
 ## Feature-first
@@ -48,13 +52,14 @@ src/features/<feature>/
 
 | Feature | Model | Components |
 | --- | --- | --- |
-| explorer | `ExplorerState`, `ExplorerActions`, `Selection` | `ExplorerPage`, `Legend` |
+| explorer | `ExplorerState`, `ExplorerActions`, `Selection`, `reworkRevealer` | `ExplorerPage`, `Legend` |
 | filters | — | `FilterBar`, `ProfileFilter`, `RoleFilter`, `DocumentSearchBox` |
-| flow | `StageHighlighter` | `FlowBoard`, `PhaseSection`, `StageCard`, `GateMarker` |
+| flow | `FlowGraphBuilder`, `HorizontalLayout`, `VerticalLayout`, `StageHighlighter` | `FlowBoard`, `FlowCanvas`, `PhaseNode`, `GateNode`, `GroupNode`, `StageNode`, `StageCard` |
 | glossary | — | `ConceptBar`, `UnitKindTable` |
-| rework | `ArrowRouter`, `AnchorLocator` | `ReworkList`, `ReworkArrows` |
+| rework | — | `ReworkList` (the arrows are flow edges) |
 | search | `DocumentSearch`, `SearchResult` | — |
 | details | `DetailResolver`, `DetailView` | `DetailPanel` + 7 sub-panels |
+| samples | `SampleHighlighter` | `SampleProvider`, `DocumentName`, `SampleDocumentList`, `SampleView`, `SampleDrawer` |
 
 ## Data flow
 
@@ -88,5 +93,13 @@ sequenceDiagram
 | Command object | `ExplorerActions` | Pre-bound callbacks that can be passed straight to components |
 | Chain of responsibility | `DetailResolver` | Clear priority of which panel wins; new steps don't touch old ones |
 | Discriminated union | `Selection`, `DetailView` | TypeScript forces every case to be handled |
-| Strategy (geometry) | `ArrowRouter` + `AnchorLocator` | DOM measuring is separate from path math, so the math is testable without a DOM |
-| Dependency injection | `LocalePreference` | Storage and browser languages are passed in, so tests use fakes |
+| Strategy (layout) | `HorizontalLayout`, `VerticalLayout` | One layout per screen shape behind one interface; both are plain math, tested without a DOM |
+| Builder | `FlowGraphBuilder` | Turns catalog + state into React Flow-ready nodes and edges in one place |
+| Dependency injection | `LocalePreference`, `ExplorerActions` (phase revealer) | Storage, browser languages and catalog lookups are passed in, so tests use fakes |
+
+## shadcn/ui components
+
+The components in `src/shared/ui/shadcn/` follow shadcn/ui's "new-york" style and keep its file names. `components.json` points the shadcn CLI at these folders, so `npx shadcn@latest add <component>` adds new ones in the same place. Colours come from the app's own tokens: `@theme inline` in `src/app/globals.css` maps names such as `primary`, `muted` and `border` onto `--accent`, `--chip` and `--line`.
+
+Tailwind's preflight reset is not loaded, so existing CSS Modules keep their look. The CSS layers are ordered `theme, base, xyflow, components, utilities`: element defaults live in `base` so utilities on shadcn components win, and React Flow's own styles sit in `xyflow`.
+

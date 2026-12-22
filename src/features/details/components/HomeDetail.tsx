@@ -1,4 +1,5 @@
 import type { SharedDocument } from "@/core/domain";
+import { DocumentName } from "@/features/samples";
 import { useI18n } from "@/shared/i18n";
 import styles from "./Detail.module.css";
 
@@ -18,7 +19,7 @@ export function HomeDetail({ sharedDocuments }: { sharedDocuments: readonly Shar
       <ul className={styles.list}>
         {sharedDocuments.map((doc) => (
           <li key={doc.path}>
-            <code>{doc.path}</code> <span className={styles.muted}>({text(doc.scope)})</span> {text(doc.purpose)}
+            <DocumentName name={doc.path} /> <span className={styles.muted}>({text(doc.scope)})</span> {text(doc.purpose)}
           </li>
         ))}
       </ul>

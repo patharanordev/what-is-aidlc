@@ -35,4 +35,10 @@ describe("AidlcCatalog", () => {
     expect(catalog.stagesInvolving(new Set(["Dev"]), null).map((s) => s.id)).toEqual(["2.1", "2.10"]);
     expect(catalog.stagesInvolving(new Set(["Dev"]), lite).map((s) => s.id)).toEqual(["2.1"]);
   });
+
+  it("finds the sample that explains a document name", () => {
+    expect(catalog.findSample("requirements.md")?.files[0]?.name).toBe("requirements.md");
+    expect(catalog.findSample("audit/<host>.md")?.files).toHaveLength(1);
+    expect(catalog.findSample("unit-of-work.md")).toBeUndefined();
+  });
 });

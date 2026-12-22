@@ -1,7 +1,8 @@
 import type { Profile, Stage } from "@/core/domain";
 import type { Selection } from "@/features/explorer/model";
 import { useI18n } from "@/shared/i18n";
-import { DocumentList, KeyValueList } from "@/shared/ui";
+import { SampleDocumentList } from "@/features/samples";
+import { KeyValueList } from "@/shared/ui";
 import type { GateSummary } from "../model";
 import styles from "./Detail.module.css";
 import { DetailLink } from "./DetailLink";
@@ -46,7 +47,7 @@ export function ProfileDetail({ profile, stages, documentCount, gates, onNavigat
           <DetailLink to={{ kind: "stage", id: stage.id }} onNavigate={onNavigate}>
             <b>{stage.id}</b> {stage.name}
           </DetailLink>
-          <DocumentList documents={stage.documents} />
+          <SampleDocumentList documents={stage.documents} />
         </div>
       ))}
       <p className={styles.note}>{d.greenfieldNote}</p>

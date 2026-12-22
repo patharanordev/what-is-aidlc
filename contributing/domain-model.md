@@ -6,11 +6,12 @@ Every class lives in `src/core/domain`, one class per file. Each takes a plain `
 classDiagram
   class AidlcCatalog {
     phases, stages, profiles, gates
-    reworkCases, terms, unitKinds, sharedDocuments
+    reworkCases, terms, unitKinds, sharedDocuments, samples
     stage(id) findStage(id)
     stagesOf(phase) gateAfter(phase)
     profilesRunning(id) reworkCasesTouching(id)
     termsFor(id) stagesInvolving(roles, profile)
+    findSample(documentName)
   }
   class Phase { id name description color }
   class Stage {
@@ -20,6 +21,7 @@ classDiagram
     involvesAny(roles)
     matchingDocuments(query)
     compare(a, b)$
+    phaseOf(id)$
   }
   class Profile { key stageIds stageCount useWhen avoidWhen runs(id) }
   class Gate { afterPhase label closingStageId isVerification statusFor(profile) }
@@ -27,6 +29,8 @@ classDiagram
   class Term { key title stageIds relatesTo(id) }
   class UnitKind { key meaning effect }
   class SharedDocument { path scope purpose matches(query) }
+  class DocumentSample { documents files explains(name) }
+  class SampleFile { path content fidelity note name extension isHtml }
   class LocalizedText { in(locale) same(text)$ }
   AidlcCatalog "1" o-- "5" Phase
   AidlcCatalog "1" o-- "33" Stage
@@ -36,6 +40,9 @@ classDiagram
   AidlcCatalog o-- Term
   AidlcCatalog o-- UnitKind
   AidlcCatalog o-- SharedDocument
+  AidlcCatalog o-- DocumentSample
+  DocumentSample "1" *-- "1..*" SampleFile
+  DocumentSample ..> Stage : document names
   Profile ..> Stage : stageIds
   Gate ..> Stage : closingStageId
   ReworkCase ..> Stage : from / to
@@ -55,6 +62,9 @@ classDiagram
 | A rework case has at least one target stage | `ReworkCase` constructor |
 | Localized text always has English | `LocalizedText` constructor |
 | Every referenced id exists and every role is listed | `CatalogFactory` |
+| A sample has at least one document name and one file | `DocumentSample` constructor |
+| A sample file has a path and a known fidelity | `SampleFile` constructor |
+| Each sampled document name is listed by a stage or shared file, and has only one sample | `CatalogFactory` |
 
 ## Why everything goes through CatalogFactory
 

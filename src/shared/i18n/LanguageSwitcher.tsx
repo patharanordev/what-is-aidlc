@@ -1,17 +1,26 @@
 "use client";
 
-import { LOCALES } from "@/core/i18n";
-import { Chip } from "@/shared/ui";
+import { isLocale, LOCALES } from "@/core/i18n";
+import { ToggleGroup, ToggleGroupItem } from "@/shared/ui/shadcn";
 import { useI18n } from "./useI18n";
 
-/** One chip per supported language. */
+/** One option per supported language; one is always chosen. */
 export function LanguageSwitcher() {
   const { locale, t, setLocale } = useI18n();
   return (
-    <div role="group" aria-label={t.language.label} style={{ display: "flex", gap: 6 }}>
+    <ToggleGroup
+      type="single"
+      variant="outline"
+      size="sm"
+      aria-label={t.language.label}
+      value={locale}
+      onValueChange={(value) => isLocale(value) && setLocale(value)}
+    >
       {LOCALES.map((code) => (
-        <Chip key={code} label={t.language[code]} pressed={code === locale} onToggle={() => setLocale(code)} />
+        <ToggleGroupItem key={code} value={code}>
+          {t.language[code]}
+        </ToggleGroupItem>
       ))}
-    </div>
+    </ToggleGroup>
   );
 }

@@ -2,7 +2,8 @@ import type { Profile, ReworkCase, Stage, Term, UnitKind } from "@/core/domain";
 import type { Selection } from "@/features/explorer/model";
 import { UnitKindTable } from "@/features/glossary";
 import { useI18n } from "@/shared/i18n";
-import { DocumentList, KeyValueList, Pill } from "@/shared/ui";
+import { SampleDocumentList } from "@/features/samples";
+import { KeyValueList, Pill } from "@/shared/ui";
 import styles from "./Detail.module.css";
 import { DetailLink } from "./DetailLink";
 
@@ -43,7 +44,7 @@ export function StageDetail(props: StageDetailProps) {
         ))}
       </div>
       <h4 className={styles.section}>{d.documents(stage.documents.length)}</h4>
-      <DocumentList documents={stage.documents} />
+      <SampleDocumentList documents={stage.documents} />
       <h4 className={styles.section}>{d.agents}</h4>
       <KeyValueList items={[[d.lead, stage.lead], [d.support, stage.support]]} />
       <h4 className={styles.section}>{d.people}</h4>

@@ -32,4 +32,14 @@ describe("CatalogFactory", () => {
     const data = { ...catalogFixture, phases: catalogFixture.phases.slice(0, 2) };
     expect(() => CatalogFactory.create(data)).toThrow(CatalogValidationError);
   });
+
+  it("rejects samples for documents no stage or shared file names", () => {
+    const sample = { documents: ["ghost.md"], files: [{ path: "x/ghost.md", content: "x", fidelity: "named" as const, note: { en: "n", th: "n" } }] };
+    expect(() => CatalogFactory.create({ ...catalogFixture, samples: [sample] })).toThrow(/ghost\.md/);
+  });
+
+  it("rejects two samples for the same document", () => {
+    const twice = [...catalogFixture.samples, ...catalogFixture.samples];
+    expect(() => CatalogFactory.create({ ...catalogFixture, samples: twice })).toThrow(/more than one sample/);
+  });
 });

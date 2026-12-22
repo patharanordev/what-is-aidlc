@@ -36,4 +36,9 @@ describe("Stage", () => {
     expect(() => make("x")).toThrow(/stage id/i);
     expect(() => make("5.1")).toThrow(/phase/i);
   });
+
+  it("reads the phase from a stage id without building a stage", () => {
+    expect(Stage.phaseOf("2.10")).toBe(2);
+    expect(() => Stage.phaseOf("7.1")).toThrow(/phase/i);
+  });
 });

@@ -3,7 +3,7 @@ import type { Term } from "@/core/domain";
 import type { Selection } from "@/features/explorer/model";
 import { UnitKindTable } from "@/features/glossary";
 import { useI18n } from "@/shared/i18n";
-import { DocumentList } from "@/shared/ui";
+import { SampleDocumentList } from "@/features/samples";
 import styles from "./Detail.module.css";
 import { DetailLink } from "./DetailLink";
 
@@ -37,7 +37,7 @@ export function TermDetail({ term, catalog, onNavigate }: TermDetailProps) {
       {term.documents.length > 0 && (
         <>
           <h4 className={styles.section}>{d.termDocuments}</h4>
-          <DocumentList documents={term.documents} />
+          <SampleDocumentList documents={term.documents} />
         </>
       )}
       {term.showUnitKinds && (

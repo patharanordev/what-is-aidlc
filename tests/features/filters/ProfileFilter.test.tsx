@@ -12,17 +12,20 @@ const profiles = [
 ];
 
 describe("ProfileFilter", () => {
-  it("renders an 'all' chip plus one chip per profile with its stage count", () => {
+  it("renders an 'all' option plus one per profile with its stage count, as a single-choice group", () => {
     render(<ProfileFilter profiles={profiles} selectedKey={null} onSelect={() => {}} />);
-    expect(screen.getByRole("button", { name: "All" })).toHaveAttribute("aria-pressed", "true");
-    expect(screen.getByRole("button", { name: "bugfix (2)" })).toHaveAttribute("aria-pressed", "false");
+    expect(screen.getByRole("radiogroup", { name: "Profile" })).toBeInTheDocument();
+    expect(screen.getByRole("radio", { name: "All" })).toHaveAttribute("aria-checked", "true");
+    expect(screen.getByRole("radio", { name: "bugfix (2)" })).toHaveAttribute("aria-checked", "false");
   });
 
-  it("reports the chosen key, and null for 'all'", async () => {
+  it("reports the chosen key, and null for 'all' or when the chosen profile is clicked again", async () => {
     const onSelect = vi.fn();
-    render(<ProfileFilter profiles={profiles} selectedKey="poc" onSelect={onSelect} />);
-    await userEvent.click(screen.getByRole("button", { name: "bugfix (2)" }));
-    await userEvent.click(screen.getByRole("button", { name: "All" }));
-    expect(onSelect.mock.calls).toEqual([["bugfix"], [null]]);
+    const { rerender } = render(<ProfileFilter profiles={profiles} selectedKey="poc" onSelect={onSelect} />);
+    await userEvent.click(screen.getByRole("radio", { name: "bugfix (2)" }));
+    await userEvent.click(screen.getByRole("radio", { name: "All" }));
+    rerender(<ProfileFilter profiles={profiles} selectedKey="poc" onSelect={onSelect} />);
+    await userEvent.click(screen.getByRole("radio", { name: "poc (1)" }));
+    expect(onSelect.mock.calls).toEqual([["bugfix"], [null], [null]]);
   });
 });

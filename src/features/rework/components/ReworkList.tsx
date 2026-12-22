@@ -1,5 +1,6 @@
 import type { ReworkCase } from "@/core/domain";
 import { useI18n } from "@/shared/i18n";
+import { Toggle } from "@/shared/ui/shadcn";
 import styles from "./Rework.module.css";
 
 interface ReworkListProps {
@@ -8,7 +9,7 @@ interface ReworkListProps {
   onSelect: (key: string) => void;
 }
 
-/** Buttons for every failure scenario. */
+/** One toggle per failure scenario; the chosen one is drawn as arrows in the flow. */
 export function ReworkList({ cases, selectedKey, onSelect }: ReworkListProps) {
   const { t, text } = useI18n();
   return (
@@ -19,15 +20,15 @@ export function ReworkList({ cases, selectedKey, onSelect }: ReworkListProps) {
       <p className={styles.hint}>{t.rework.hint}</p>
       <div className={styles.grid}>
         {cases.map((rework) => (
-          <button
+          <Toggle
             key={rework.key}
-            type="button"
-            className={styles.item}
-            aria-pressed={rework.key === selectedKey}
-            onClick={() => onSelect(rework.key)}
+            variant="outline"
+            className="h-auto justify-start py-1.5 text-left whitespace-normal data-[state=on]:border-destructive data-[state=on]:bg-destructive/10 data-[state=on]:text-foreground"
+            pressed={rework.key === selectedKey}
+            onPressedChange={() => onSelect(rework.key)}
           >
             {text(rework.title)}
-          </button>
+          </Toggle>
         ))}
       </div>
     </section>

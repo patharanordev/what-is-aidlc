@@ -27,4 +27,26 @@ describe("ExplorerActions", () => {
     dismiss();
     expect(get().panelOpen).toBe(false);
   });
+
+  it("opens and closes document samples", () => {
+    const { actions, get } = store();
+    actions.openSample("requirements.md");
+    expect(get().sample).toBe("requirements.md");
+    actions.closeSample();
+    expect(get().sample).toBeNull();
+  });
+});
+
+describe("ExplorerActions with a rework revealer", () => {
+  it("opens both ends of a rework path when the case is selected", async () => {
+    const { CatalogFactory } = await import("@/core/catalog");
+    const { catalogFixture } = await import("../../fixtures/catalogFixture");
+    const { reworkRevealer } = await import("@/features/explorer/model");
+    let state = ExplorerState.initial();
+    const actions = new ExplorerActions((u) => (state = u(state)), reworkRevealer(CatalogFactory.create(catalogFixture)));
+    actions.selectRework("scope");
+    expect([...state.expanded].sort()).toEqual([1, 2]);
+    actions.selectTerm("unit");
+    expect(state.selection).toEqual({ kind: "term", key: "unit" });
+  });
 });

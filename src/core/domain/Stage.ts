@@ -32,10 +32,8 @@ export class Stage {
   private readonly lowerDocuments: readonly string[];
 
   constructor(props: StageProps) {
-    const [phase] = Stage.parseId(props.id);
-    if (!isPhaseId(phase)) throw new RangeError(`Stage ${props.id}: unknown phase ${phase}`);
     this.id = props.id;
-    this.phaseId = phase;
+    this.phaseId = Stage.phaseOf(props.id);
     this.name = props.name;
     this.condition = new LocalizedText(props.condition);
     this.documents = [...props.documents];
@@ -69,6 +67,13 @@ export class Stage {
     const match = ID_PATTERN.exec(id);
     if (!match) throw new SyntaxError(`Invalid stage id "${id}"`);
     return [Number(match[1]), Number(match[2])];
+  }
+
+  /** Phase of a stage id, e.g. 2 for "2.10"; throws when the phase does not exist. */
+  static phaseOf(id: StageId): PhaseId {
+    const [phase] = Stage.parseId(id);
+    if (!isPhaseId(phase)) throw new RangeError(`Stage ${id}: unknown phase ${phase}`);
+    return phase;
   }
 
   /** Numeric order: 2.9 comes before 2.10. */

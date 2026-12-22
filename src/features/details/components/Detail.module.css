@@ -16,7 +16,7 @@
 .note { font-size: 12px; color: var(--muted); margin-top: 10px; }
 .link { background: none; border: none; padding: 0; color: var(--accent); cursor: pointer; text-align: left; text-decoration: underline; }
 .muted { color: var(--muted); font-size: 13px; }
-.close { display: none; float: right; border: 1px solid var(--line); background: var(--chip); border-radius: 8px; padding: 2px 10px; font-size: 13px; cursor: pointer; }
+.close { display: none !important; float: right; }
 
 @media (max-width: 900px) {
   .panel {
@@ -30,5 +30,5 @@
     box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.22);
   }
   .panel[data-open="true"] { transform: none; }
-  .close { display: inline-block; }
+  .close { display: inline-flex !important; }
 }
